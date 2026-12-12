@@ -1340,6 +1340,156 @@
         color: #333;
       }
     }
+
+    /* ---------- Перевод по нажатию на слово ---------- */
+    .tap-hint {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .tap-hint svg {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      margin-top: 1px;
+      color: color-mix(in srgb, var(--accent) 78%, var(--muted));
+    }
+
+    .q-text,
+    .answer {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .w-hit {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 4px;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .word-pop {
+      position: fixed;
+      z-index: 120;
+      width: max-content;
+      max-width: min(340px, calc(100vw - 16px));
+      padding: 10px 12px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, .08), 0 20px 50px -16px rgba(16, 24, 40, .4);
+      opacity: 0;
+      transform: translateY(5px) scale(.985);
+      transform-origin: 50% 100%;
+      transition: opacity .13s ease, transform .13s ease;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .word-pop {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .4), 0 22px 54px -16px rgba(0, 0, 0, .9);
+    }
+
+    .word-pop.is-on {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .word-pop[hidden] {
+      display: none;
+    }
+
+    .word-pop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .word-pop-kicker {
+      font-size: .62rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .word-pop-close {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin: -2px -2px 0 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font: 700 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+
+    .word-pop-close:hover {
+      color: var(--text);
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
+
+    .word-pop-word {
+      margin-top: 1px;
+      font-size: 1.02rem;
+      font-weight: 750;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .word-pop-phrase {
+      margin-top: 2px;
+      font-size: .72rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .word-pop-trans {
+      margin-top: 6px;
+      font-size: .9rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .word-pop-sub {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      font-size: .76rem;
+      line-height: 1.45;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .word-pop-sub b {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    @media (max-width: 420px) {
+      .word-pop {
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    @media print {
+      .tap-hint,
+      .word-pop,
+      .w-hit {
+        display: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -1369,6 +1519,14 @@
           <div class="progress-bar" id="progressBar"></div>
         </div>
         <p class="progress-note">Нажмите на вопрос, чтобы раскрыть ответ. Отмечайте изученное — прогресс сохранится в браузере.</p>
+        <p class="tap-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11V6a2 2 0 1 1 4 0v5"></path>
+            <path d="M13 11V8a2 2 0 1 1 4 0v6"></path>
+            <path d="M17 12a2 2 0 1 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.5-2L5 15a2 2 0 0 1 3-2.6l1 1.1"></path>
+          </svg>
+          <span>Откройте вопрос и нажмите на слово — покажу перевод по контексту.</span>
+        </p>
       </div>
 
       <nav class="days-nav" id="dayNav" aria-label="Перейти к дню"></nav>
@@ -1447,7 +1605,19 @@
     </svg>
   </button>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <div class="word-pop" id="wordPop" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div class="word-pop-top">
+      <span class="word-pop-kicker" id="wordPopKicker">Перевод слова</span>
+      <button class="word-pop-close" id="wordPopClose" type="button" aria-label="Закрыть перевод">×</button>
+    </div>
+    <div class="word-pop-word" id="wordPopWord"></div>
+    <div class="word-pop-phrase" id="wordPopPhrase" hidden></div>
+    <div class="word-pop-trans" id="wordPopTrans"></div>
+    <div class="word-pop-sub" id="wordPopSub" hidden></div>
+  </div>
+
+  <script src="data.js?v=3"></script>
+  <script src="glossary.js?v=1"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
