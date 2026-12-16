@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" shape-rendering="crispEdges">
+<g transform="translate(34 9) scale(0.85)">
+<path fill="#e0dafe" d="M0 10h3V8h3V6h5V3h2V1h3V0h8v2h3v2h2v3h6v2h3v2h4v2H0Z"/>
+<path fill="#fffaf9" d="M0 10h3V8h3V6h5V3h2V1h3V0h8v2h2v3h2v3h6v2h3v1H0Z"/>
+<path fill="#fffcfc" d="M-5 12h3v1h-3z"/>
+<path fill="#fffcfc" d="M43 12h4v1h-4z"/>
+</g>
+<g transform="translate(20 29) scale(0.54)">
+<path fill="#e0dafe" d="M0 10h3V8h3V6h5V3h2V1h3V0h8v2h3v2h2v3h6v2h3v2h4v2H0Z"/>
+<path fill="#fffaf9" d="M0 10h3V8h3V6h5V3h2V1h3V0h8v2h2v3h2v3h6v2h3v1H0Z"/>
+<path fill="#fffcfc" d="M-5 12h3v1h-3z"/>
+<path fill="#fffcfc" d="M43 12h4v1h-4z"/>
+</g>
+<g transform="translate(54 36) scale(0.94)">
+<path fill="#201d37" d="M4 0h3v2h1v1h3v3h-1v1H9v2h1v2H7v-1H4v1H1V9h1V7H1V6H0V3h3V2h1Z"/>
+<path fill="#ffda47" d="M5 1h1v2h1v1h3v1H9v1H8v3H7V8H4v1H3V6H2V5H1V4h3V3h1Z"/>
+<path fill="#f39339" d="M7 6h1v3h-1z"/>
+<path fill="#f39339" d="M4 8h3v1h-3z"/>
+<path fill="#fffcfb" d="M4 4h2v1h-2z"/>
+<path fill="#fffcfb" d="M3 5h1v1h-1z"/>
+</g>
+<g transform="translate(10 9) scale(1.15)">
+<path fill="#201d37" d="M4 0h3v2h1v1h3v3h-1v1H9v2h1v2H7v-1H4v1H1V9h1V7H1V6H0V3h3V2h1Z"/>
+<path fill="#ffda47" d="M5 1h1v2h1v1h3v1H9v1H8v3H7V8H4v1H3V6H2V5H1V4h3V3h1Z"/>
+<path fill="#f39339" d="M7 6h1v3h-1z"/>
+<path fill="#f39339" d="M4 8h3v1h-3z"/>
+<path fill="#fffcfb" d="M4 4h2v1h-2z"/>
+<path fill="#fffcfb" d="M3 5h1v1h-1z"/>
+</g>
+<g transform="translate(67 26) scale(0.9)">
+<path fill="#fffcfb" d="M2 0h1v5h-1z"/>
+<path fill="#fffcfb" d="M0 2h5v1h-5z"/>
+</g>
+<g transform="translate(28 4) scale(0.9)">
+<path fill="#fffcfb" d="M2 0h1v5h-1z"/>
+<path fill="#fffcfb" d="M0 2h5v1h-5z"/>
+</g>
+<g transform="translate(32 50) scale(0.9)">
+<path fill="#fffcfb" d="M2 0h1v5h-1z"/>
+<path fill="#fffcfb" d="M0 2h5v1h-5z"/>
+</g>
+<g transform="translate(8 43) scale(0.9)">
+<path fill="#fffcfb" d="M2 0h1v5h-1z"/>
+<path fill="#fffcfb" d="M0 2h5v1h-5z"/>
+</g>
+<g transform="translate(45 32) scale(0.9)">
+<path fill="#fffcfb" d="M2 0h1v5h-1z"/>
+<path fill="#fffcfb" d="M0 2h5v1h-5z"/>
+</g>
+</svg>

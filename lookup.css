@@ -1,0 +1,105 @@
+.q-text, .answer {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer, details[open] .q-text {
+  cursor: help;
+}
+
+.w-hit {
+  background: #ffdc55;
+  color: #201f30;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #ffdc55;
+}
+
+.word-pop {
+  --word-bg: #fff;
+  --word-ink: #201f30;
+  --word-muted: #615e72;
+  --word-rule: #d6d3e2;
+  --word-shadow: #201f30;
+  position: fixed;
+  box-sizing: border-box;
+  z-index: 999;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 20px));
+  padding: 10px 14px 14px;
+  color: var(--word-ink);
+  background: var(--word-bg);
+  border: 2px solid var(--word-ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px var(--word-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+[data-theme="dark"] .word-pop {
+  --word-bg: #282636;
+  --word-ink: #faf9f4;
+  --word-muted: #c4bfd9;
+  --word-rule: #585467;
+  --word-shadow: #100e1b;
+}
+
+.word-pop.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.word-pop[hidden] { display: none; }
+
+.word-pop-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.word-pop-kicker {
+  font-size: .66rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--word-muted);
+}
+
+.word-pop-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--word-muted);
+  font: 600 21px/1 Onest, sans-serif;
+  cursor: pointer;
+}
+
+.word-pop-close:hover { background: var(--word-rule); color: var(--word-ink); }
+.word-pop-word { margin-top: 2px; font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+.word-pop-trans { margin-top: 6px; font-size: .96rem; line-height: 1.45; }
+.word-pop-sub {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--word-rule);
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--word-muted);
+}
+.word-pop-sub b { color: var(--word-ink); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word-pop { transition: none; }
+}
+
+@media print {
+  .word-pop { display: none !important; }
+  .w-hit { color: inherit; background: transparent; box-shadow: none; }
+}
