@@ -50,3 +50,49 @@
   .sp-controls svg { display:none }
   .sp-stats b { font-size:16px }
 }
+
+.sp-tabs a { display:flex; align-items:center; justify-content:center; flex:1; gap:9px; font-size:15px; padding:11px 5px; font-weight:690; color:var(--muted); border-radius:10px }
+.sp-tabs a[aria-current=page] { background:var(--active); color:var(--text) }
+.sp-list { border-top:1px solid var(--line); padding:16px 0 }
+.sp-list summary { font-weight:680; font-size:16px }
+.sp-pick { display:flex; align-items:center; justify-content:space-between; color:var(--accent); padding:12px 0 }
+.sp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(45px,1fr)); gap:8px; margin-top:14px }
+.sp-grid a { min-height:44px; display:grid; place-items:center; font-weight:700; border:1px solid var(--line); border-radius:10px; background:var(--surface) }
+.sp-grid .marked { color:var(--ink); background:var(--yellow) }
+.sp-grid .passed { background:var(--good) }
+.oral .flag { padding:7px 10px; border-radius:10px; flex:none }
+.flag[aria-pressed=true] { color:var(--ink); background:var(--yellow) }
+.flag[aria-pressed=true] svg { fill:currentColor }
+.oral .question { margin-top:12px }
+.short .answer { font-size:19px; line-height:1.55 }
+.short .sample { color:var(--text); font-size:16px; padding-bottom:12px }
+.short .meaning { margin:12px 0; padding:13px 15px; background:var(--active); border-radius:12px }
+.short .muted { font-size:15px }
+.short .previous summary { color:var(--accent) }
+.sp-finish .link,.to-oral { justify-content:center; margin-top:17px }
+.sp-finish .link + p { margin-top:10px }
+.sp-controls span { font-size:15px }
+@media(max-width:700px) {
+  .sp-controls span { font-size:13px }
+  .sp-lessons { flex-wrap:wrap; gap:0 12px }
+  .sp-lessons .link { min-height:36px }
+  .sp-tabs a { font-size:14px; padding:9px }
+  .sp-tabs svg { width:17px; height:17px }
+  .short .answer { font-size:17px }
+  .short .meaning { font-size:15px }
+  .oral .flag { padding:5px 6px }
+  .oral .task-title b { font-size:17px }
+  .oral .instructions { margin-top:14px }
+  .sp-note { margin-top:-4px; margin-bottom:12px }
+}
+@media(max-width:510px) {
+  .sp-lessons { display:grid; grid-template-columns:1fr auto }
+  .sp-lessons [data-act=random] { grid-column:2; grid-row:1; justify-self:end }
+  .sp-lessons a[href="#talk"] { grid-row:2; grid-column:1/3 }
+  .sp-lessons .link { font-size:14px }
+}
+@media(max-width:370px) {
+  .banner .kicker { font-size:10px; letter-spacing:.02em }
+  .sp-lessons .link { font-size:13px }
+  .oral .task-title b { font-size:16px }
+}

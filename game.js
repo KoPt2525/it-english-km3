@@ -126,6 +126,7 @@
     <section class="lesson-list">
       <div class="section-title"><h2>${list[0].day.title}</h2><span>${list[0].day.range}</span></div>
       <div class="sp-lessons"><a class="link" href="${target ? '#lesson-'+target.id : '#review'}">${icon('play')}${resume?'Продолжить урок '+pad(target.id):target?'Начать урок '+pad(target.id):'Повторить'}</a>
+      <a class="link" href="#talk">${icon('chat')}68 вопросов вслух</a>
       <button class="link" data-act="random">${icon('shuffle')}Случайный</button></div>
       <div class="lessons">${list.map(l => `<a class="lesson-row ${completed(l)?'done':''}" href="#lesson-${l.id}">
         <span class="num">${completed(l)?icon('check'):pad(l.id)}</span>
@@ -284,6 +285,7 @@
     return `${task.failed?'<p role="status" class="notice">Вопрос добавлен в повторение. Попробуй ещё раз с подсказкой.</p>':''}<p class="instructions">Ответь вслух или напиши по-английски. Затем сравни ответ с образцом.</p>
       <textarea id="draft" lang="en" rows="5" placeholder="Type your answer here…" aria-label="Твой ответ на английском"></textarea>
       <div class="actions">${hint()}<button class="btn primary" data-act="compare">Сверить ответ ${icon('arrow')}</button></div>
+      <a class="link to-oral" href="#talk-${lesson.id}">${icon('chat')}Тренировать короткий ответ</a>
       ${task.hint?`<div class="hint">${lesson.hint}<p>Начни так</p><b lang="en">${lesson.rounds[0][0]}…</b></div>`:''}`;
   }
   function correctPrefix() {
