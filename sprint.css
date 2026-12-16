@@ -1,0 +1,52 @@
+.sp-lessons,.sp-controls,.sp-stats { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.sp-lessons { margin:-10px 0 12px }
+.sp-controls { margin:13px 0 20px; flex-wrap:wrap }
+.sprint { max-width:680px }
+.sp-time { color:var(--muted); font-weight:600; margin-left:auto; font-size:14px; text-align:right }
+.sp-cue { text-align:center; padding-top:6px }
+.sp-cue small { color:var(--muted); font-size:15px }
+.sp-cue .term { margin:20px auto }
+.sp-instruction,.sp-note,.sp-finish { text-align:center }
+.sp-instruction { margin:20px 0; color:var(--muted); font-size:17px }
+.sp-note { margin:0 0 17px; color:var(--muted); font-size:15px }
+.sp-answer { border-top:1px solid var(--line); padding-top:15px }
+.sp-answer .term { margin:0 0 16px; color:var(--accent) }
+.sp-answer .term h2 { font-size:25px }
+.sp-answer .answer { font-size:17px; padding:13px 17px; background:var(--sub); border-radius:12px; line-height:1.55 }
+.sp-refs,.sp-answer .muted,.sp-answer .typed { font-size:15px; margin:10px 0 15px; text-align:center; overflow-wrap:anywhere }
+.sp-refs a { display:inline-block; padding:5px; color:var(--accent); font-weight:700; text-decoration:underline }
+.sprint .actions .btn { flex:1; padding-inline:10px }
+.sprint .meter { width:100%; margin-top:12px; height:10px; border-width:1.5px }
+.sp-stats { color:var(--muted); font-size:14px; text-align:center; gap:0 }
+.sp-stats div { flex:1 }
+.sp-stats b { display:block; font-size:20px; color:var(--text); letter-spacing:-.03em }
+.sp-plan { padding:16px 0; color:var(--muted); font-size:15px }
+.sp-plan summary { font-weight:700; color:var(--text) }
+.sp-plan p,.sp-finish p { margin-top:12px }
+.sp-finish img { margin:0 auto 18px }
+.sp-finish .muted { font-size:15px; margin-top:24px }
+#sp-input { width:100%; background:var(--sub); border:2px solid var(--line); padding:13px; font-size:17px; border-radius:12px; color:var(--text) }
+@media(max-width:700px) {
+  .sp-controls .link,.sp-lessons .link,.sp-time { font-size:13px }
+  .sp-controls { margin-bottom:12px }
+  .sp-controls .link svg { width:15px }
+  .sp-stats,.sp-note,.sp-cue small { font-size:13px }
+  .sp-stats b { font-size:17px }
+  .sp-answer .term h2 { font-size:21px }
+  .sp-answer .answer,.sp-instruction { font-size:16px }
+  .sp-answer .muted,.sp-refs,.sp-plan { font-size:14px }
+  .sprint .actions .btn { padding-inline:6px }
+  .sp-finish .actions { flex-direction:column; align-items:stretch }
+  .sp-lessons { margin:-6px 0 10px }
+  .banner .hero-actions .btn { font-size:14px; padding-inline:5px }
+}
+@media(max-width:465px) {
+  .banner .hero-actions .btn { font-size:13px }
+  .sp-time { font-size:12px; max-width:92px }
+}
+@media(max-width:380px) {
+  .banner .hero-actions .btn { font-size:12px }
+  .sp-controls .link,.sp-lessons .link,.sp-stats { font-size:12px }
+  .sp-controls svg { display:none }
+  .sp-stats b { font-size:16px }
+}

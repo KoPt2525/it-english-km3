@@ -89,7 +89,10 @@
     syncTheme();
   };
 
+  const sprint = createSprint({game,lessons,icon,say,stopAudio,toTop,escape});
+
   function home() {
+    const rush = sprint.progress();
     const list = lessons.filter(l => l.day.n === state.topic);
     const last = lessons[state.last-1];
     const resume = last && state.topic===last.day.n && !completed(last) && (started(last) || errors().some(k=>k.startsWith(last.id+'-')));
@@ -98,12 +101,12 @@
     game.innerHTML = `<section class="banner frame">
       <div class="scene" aria-hidden="true"><img src="assets/bot.svg" alt="" class="bot"></div>
       <div class="hero-copy">
-        <div class="kicker">${icon('flag')} Подготовка к КМ-3</div>
+        <div class="kicker">${icon('flag')} КМ-3 · До контрольной</div>
         <h1 lang="en">IT English</h1>
-        <p>${resume ? 'Урок '+pad(target.id)+' · '+target.title : 'Учи слова, собирай ответы и проверяй себя.'}</p>
+        <p>${rush.started?'Просмотрено '+rush.count+' из '+rush.total+' карточек':'Вся лексика курса по 10 карточек за раз.'}</p>
         <div class="hero-actions">
-          <a class="btn primary" href="${target ? '#lesson-'+target.id : '#review'}">${icon('play')}${resume ? 'Продолжить' : target ? 'Начать урок' : 'Повторить'}</a>
-          <button class="btn" data-act="random">${icon('shuffle')}Случайный</button>
+          <a class="btn primary" href="#exam">${icon('play')}${rush.started?'Продолжить':'Начать'}</a>
+          <a class="btn" href="#final">Перед контрольной</a>
         </div>
       </div>
     </section>
@@ -122,6 +125,8 @@
     </div>
     <section class="lesson-list">
       <div class="section-title"><h2>${list[0].day.title}</h2><span>${list[0].day.range}</span></div>
+      <div class="sp-lessons"><a class="link" href="${target ? '#lesson-'+target.id : '#review'}">${icon('play')}${resume?'Продолжить урок '+pad(target.id):target?'Начать урок '+pad(target.id):'Повторить'}</a>
+      <button class="link" data-act="random">${icon('shuffle')}Случайный</button></div>
       <div class="lessons">${list.map(l => `<a class="lesson-row ${completed(l)?'done':''}" href="#lesson-${l.id}">
         <span class="num">${completed(l)?icon('check'):pad(l.id)}</span>
         <span>${l.title}${started(l)&&!completed(l)?'<small>В процессе</small>':''}</span>
@@ -356,11 +361,11 @@
       speechSynthesis.cancel();
     }
   }
-  function say(btn) {
+  function say(btn,customLine) {
     const active = playing === btn;
     stopAudio();
     if (active) return;
-    const line = {q:lesson.q, term:lesson.words[part]?.[0], a:lesson.text, round:current()?.join(' ')}[btn.dataset.say];
+    const line = customLine || {q:lesson.q, term:lesson.words[part]?.[0], a:lesson.text, round:current()?.join(' ')}[btn.dataset.say];
     const msg = new SpeechSynthesisUtterance(line);
     msg.lang = 'en-US';
     msg.rate = .86;
@@ -481,6 +486,7 @@
     document.body.classList.toggle('in-lesson', !!l);
     lesson=null;
     document.title = (l ? l.title+' · ' : isReview?'Повторение · ':'')+'IT English · КМ-3 — ByteQuest';
+    if (sprint.route(hash)) return;
     if (l && p<l.sizes[s]) openLesson(l,match[1],s,p);
     else if (isReview) review();
     else home();
